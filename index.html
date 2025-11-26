@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ODA / MEDITACIÓN AIR(Y)BAG</title>
+  <meta name="description" content="Una pausa para compartir una sonrisa sin fecha de caducidad. Oda/Meditación Air(y)Bag, 28 de noviembre, 20:00 horas."/>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Poppins:wght@300;400&display=swap');
+
+    :root{
+      --bone:#F3F0E9;
+      --ink:#1A1A1A;
+      --ash:#8E8B86;
+      --ash-2:#CFCAC2;
+      --light-bg: var(--bone);
+      --text-color: var(--ink);
+    }
+
+    /* Estilos globales y reseteo */
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:'Poppins',system-ui,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--light-bg);
+      color:var(--text-color);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+
+    /* Contenedor principal y estructura */
+    .container{max-width:1200px;margin:0 auto;padding:2rem;display:flex;flex-direction:column;align-items:center}
+    header{text-align:center;margin-bottom:2rem;width:100%}
+
+    /* Logo - Mismo estilo de animación y filtro */
+    .logo{
+      width:150px;height:150px;margin:0 auto 1rem;display:block;object-fit:contain;
+      opacity:0;transform:translateY(20px);animation:fadeIn 1s ease forwards;
+      filter:grayscale(100%);
+    }
+
+    /* Título principal - Estilo Montserrat, ligero y espaciado */
+    h1{
+      font-family:'Montserrat',sans-serif;font-weight:300;font-size:2rem;
+      margin-bottom:.75rem;letter-spacing:.32em;text-transform:uppercase;
+      opacity:0;transform:translateY(20px);animation:fadeIn 1s ease forwards .25s;
+    }
+    
+    /* Subtítulo o texto explicativo principal */
+    .subtitle{
+      max-width:860px;margin:0 auto 2.4rem;text-align:center;font-weight:400;
+      color:var(--text-color);font-size:1.1rem;
+      opacity:0;transform:translateY(20px);animation:fadeIn 1s ease forwards .5s;
+      font-family:'Montserrat',sans-serif;
+    }
+
+    /* Párrafo explicativo con estilo 'philosophy' (más discreto) */
+    .philosophy{
+      max-width:860px;margin:0 auto 2.4rem;text-align:center;font-weight:300;
+      color:var(--ash);font-size:1rem;
+      opacity:0;transform:translateY(20px);animation:fadeIn 1s ease forwards .7s;
+    }
+
+    /* Contenedor para el audio y sus botones (similar a video-section) */
+    .audio-section{
+      width:100%;max-width:500px;margin:0 auto 2.8rem;text-align:center;
+      opacity:0;transform:translateY(20px);animation:fadeIn 1s ease forwards .9s;
+    }
+    .audio-player-container{
+      display:flex;flex-direction:column;align-items:center;padding:1.5rem;
+      border-radius:12px;background:#fff;border:1px solid var(--ash-2);
+      box-shadow:0 6px 16px rgba(0,0,0,.05);
+    }
+    
+    /* Estilo del reproductor de audio nativo (puede variar) */
+    audio{
+      width:100%;max-width:400px;margin-bottom:1rem;
+    }
+
+    /* Estilos para los botones de control (si se usaran customizados) */
+    .audio-controls{display:flex;gap:1.5rem}
+    .audio-btn{
+      padding:.7rem 1.4rem;background:var(--ink);color:var(--bone);
+      border:none;border-radius:40px;cursor:pointer;font-family:'Montserrat',sans-serif;
+      font-weight:400;transition:background .25s ease;
+    }
+    .audio-btn:hover{background:var(--ash)}
+    .audio-placeholder{font-size:.8rem;color:var(--ash);text-align:center;margin-top:.5rem}
+
+    /* Animación */
+    @keyframes fadeIn{to{opacity:1;transform:translateY(0)}}
+
+    /* Media Queries */
+    @media (max-width:768px){
+      .container{padding:1.5rem}
+      h1{font-size:2rem;letter-spacing:.26em}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <header>
+      <img class="logo" src="AIRYBAG-crema-3.png" alt="Logo Air(y)Bag"/>
+      
+      <h1>ODA / MEDITACIÓN AIR(Y)BAG</h1>
+      
+      <div class="subtitle">
+        <p>A disfrutar el día **28 de noviembre**, a las **20:00 horas**</p>
+      </div>
+
+      <div class="philosophy">
+        <p>
+          Hoy consumimos juntos un pedacito de sonrisa, sin fecha de caducidad y con garantía: si no quedas completamente encantad@ te damos otra y otra hasta tu total satisfacción.
+        </p>
+      </div>
+    </header>
+
+    <section class="audio-section" id="audio">
+      <div class="audio-player-container">
+        
+        <audio id="airbagAudio" controls preload="metadata">
+          <source src="oda-meditacion.mp3" type="audio/mp3"/>
+          Tu navegador no soporta el elemento de audio.
+        </audio>
+        
+        <div class="audio-controls">
+          <button class="audio-btn" id="playBtn">Reproducir</button>
+          <button class="audio-btn" id="pauseBtn">Pausa</button>
+        </div>
+      </div>
+      <div class="audio-placeholder">
+        Pulsa **Reproducir** para la Oda / Meditación.
+      </div>
+    </section>
+
+    </div>
+
+  <script>
+    // Script para la animación de entrada (copiado del original)
+    document.addEventListener('DOMContentLoaded', function(){
+      const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.style.opacity=1;
+            entry.target.style.transform='translateY(0)';
+            observer.unobserve(entry.target); // Dejar de observar después de la primera aparición
+          }
+        });
+      },{threshold:0.1});
+      
+      // Aplicar la animación a los elementos de contenido principal
+      document.querySelectorAll('.logo, h1, .subtitle, .philosophy, .audio-section').forEach(el=>observer.observe(el));
+
+
+      // Script para controlar el audio con botones personalizados
+      const audio = document.getElementById('airbagAudio');
+      const playBtn = document.getElementById('playBtn');
+      const pauseBtn = document.getElementById('pauseBtn');
+
+      playBtn.addEventListener('click', () => {
+        audio.play();
+      });
+
+      pauseBtn.addEventListener('click', () => {
+        audio.pause();
+      });
+    });
+  </script>
+</body>
+</html>
